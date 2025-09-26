@@ -24,10 +24,13 @@ navigation">
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/listerEmployes') }}">Lister</a>
+                        <a class="nav-link" href="{{ url('/listerEmployes') }}">Lister employe</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url('/ajouterEmploye') }}">Ajouter</a>
+                    </li>
+                    <li>
+                        <a class="nav-link" href="{{ url('/listerEquipe') }}">Lister équipe</a>
                     </li>
                 </ul>
             </div>
