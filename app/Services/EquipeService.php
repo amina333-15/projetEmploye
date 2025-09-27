@@ -5,13 +5,6 @@ use App\Exceptions\UserException;
 use App\Models\Employe;
 use Illuminate\Database\QueryException;
 
-//class EmployeService
-//{
-//    public function getListEmployes(){
-//        $liste = Employe::query()->select()->orderBy('nom')->get();
-//        return $liste;
-//    }
-
     public function getListEquipe(){
         try {
             $liste = Employe::query()->select()->orderBy('secteur')->get();
@@ -31,7 +24,6 @@ use Illuminate\Database\QueryException;
             throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
         }
     }
-
 
     public function getEquipe($numEqu)
     {
