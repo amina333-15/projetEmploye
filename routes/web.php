@@ -9,7 +9,9 @@ Route::get('/', function () {
 Route::get('/listerEmployes', [EmployeController::class, 'listEmployes']);
 Route::get('/ajouterEmploye', [EmployeController::class, 'addEmploye']);
 Route::post('/validerEmploye', [EmployeController::class, 'validEmploye']);
-
 Route::get('/editerEmploye/{id}', [EmployeController::class, 'editEmploye']);
 
-Route::get('/listerEquipe', [EmployeController::class, 'listEquipe']);
+Route::get('/listerEquipe', [EquipeController::class, 'listEquipe']);
+Route::get('/ajouterEquipe', [EquipeController::class, 'addEquipe']);
+Route::post('/validerEquipe', [EquipeController::class, 'validEquipe']);
+Route::get('/editerEquipe/{id}', [EquipeController::class, 'editEquipe']);
