@@ -33,14 +33,14 @@ use Illuminate\Database\QueryException;
     }
 
 
-   // public function getEquipe($id)
-    //{
-     ///   try {
-     //       $equipe = Equipe::query()->find($id);
-      //      return $equipe;
-      //  }catch(QueryException $exception){
-      //      $userMessage="Impossible de lire la base de données.";
-      //      throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
-      //  }
-    //}
+    public function getEquipe($numEqu)
+    {
+        try {
+            $equipe = Equipe::query()->find($numEqu);
+            return $equipe;
+        }catch(QueryException $exception){
+            $userMessage="Impossible de lire la base de données.";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
 }
