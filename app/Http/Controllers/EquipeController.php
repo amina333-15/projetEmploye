@@ -51,10 +51,6 @@ class EquipeController extends Controller
             return view('error', compact('exception'));
         }
     }
-
-
-
-
     
     public function editEquipe($id)
     {
