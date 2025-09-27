@@ -17,79 +17,40 @@
 
         <div class="col-md-12 card card-body bg-light">
 
-            <!----- Début partie boutton radio--->
+            
             <div class="form-group">
-                <lebel class="col-md-3">Civilité :</lebel>
+                <lebel class="col-md-3">N° de l'equipe :</lebel>
                 <div class="col-md-6">
-                    <p><input type="radio" name="civil" value="Mme" @if($equipe->civilite == "Mme") checked @endif>Madame</p>
-                    <p><input type="radio" name="civil" value="M" @if($equipe->civilite == "M") checked @endif>Monsieur</p>
+                    <input type="text" name="numEqu" value="{{ $equipe->numEqu }}" class="form-control" required>
                 </div>
             </div>
-            <!----- Fin partie boutton radio--->
 
-            <!----- Début partie text & mdp--->
-            <div class="form-group">
-                <label class="col-md-3">Nom :</label>
+             <div class="form-group">
+                <lebel class="col-md-3">Code de l’équipe :</lebel>
                 <div class="col-md-6">
-                    <input type="text" name="nom" value="{{ $employe->nom }}" class="form-control" required>
+                    <input type="text" name="code" value="{{ $equipe->code }}" class="form-control" required>
                 </div>
             </div>
-            <div class="form-group">
-                <label class="col-md-3">Prénom :</label>
-                <div class="col-md-6">
-                    <input type="text" name="prenom" value="{{ $employe->prenom }}" class="form-control" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-3">Mot de passe :</label>
-                <div class="col-md-6">
-                    <input type="password" name="mdp" value="" class="form-control" @if (!$employe->numEmp) required @endif>
-                </div>
-            </div>
-            <!----- Fin partie text & mdp--->
 
+             <div class="form-group">
+                <lebel class="col-md-3">Désignation de l’équipe :</lebel>
+                <div class="col-md-6">
+                    <input type="text" name="libelle" value="{{ $equipe->libelle }}" class="form-control" required>
+                </div>
+            </div>
+            
             <!----- Début partie select--->
             <div class="form-group">
-                <label class="col-md-3">Profil : Vous êtes</label>
+                <label class="col-md-3">Secteur :</label>
                 <div class="col-md-6">
                     <select class="form-select" name="profil">
-                        <option value="parti" @if ($employe->profil == "parti")  @endif>Un particulier</option>
-                        <option value="profe" @if ($employe->profil == "profe")  @endif selected>Un professionnel</option>
-                        <option value="insti" @if ($employe->profil == "insti")  @endif>Un institutionnel</option>
+                        <option value="vente" @if ($equipe->profil == "vente")  @endif>Vente</option>
+                        <option value="prod" @if ($equipe->profil == "prod")  @endif selected>Production</option>
+                        <option value="admin" @if ($equipe->profil == "admin")  @endif>Administration</option>
                     </select>
                 </div>
             </div>
             <!----- Fin partie select--->
-
-            <!----- Début partie checkbox--->
-            <div class="form-group">
-                <label class="col-md-6">Quel type de présentation recherchez-vous ?</label>
-                <div class="col-md-6">
-                    <p><input type="checkbox" name="interet" value="location" @if ($employe->interet == "location") checked @endif/>Location de mobilier</p>
-                    <p><input type="checkbox" name="interet" value="achat" @if ($employe->interet == "achat") checked @endif/>Achat de mobilier</p>
-                </div>
-            </div>
-            <!----- Fin partie checkbox--->
-
-            <!----- Début partie commantaire--->
-            <div class="form-group">
-                <label class="col-md-3">Message :</label>
-                <div class="col-md-6">
-	                <textarea rows="2" name="msg">{{$employe->message}}</textarea>
-                </div>
-            </div>
-            <!----- Fin partie commantaire--->
-
-            <!--
-
-                <div class="form-group">
-                    <label class="col-md-3">Identifiant :</label>
-                    <div class="col-md-6">
-                        <input type="text" name="id" value="{{ $employe->numEmp }}">
-                    </div>
-                </div>
-            </>
-           ----->
 
             <!----- Début partie validation--->
             <div class="form-group">
