@@ -5,19 +5,11 @@
         {{csrf_field() }}
 
         <input type="hidden" name="id" value="{{ $equipe->numEqu }}">
-
         <h1>@if($equipe->numEqu) Fiche @else Ajout @endif d'une équipe</h1>
 
-
-
-
-
-
-
-
+        
         <div class="col-md-12 card card-body bg-light">
 
-            
             <div class="form-group">
                 <lebel class="col-md-3">N° de l'equipe :</lebel>
                 <div class="col-md-6">
