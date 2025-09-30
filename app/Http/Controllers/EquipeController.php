@@ -5,6 +5,7 @@ use Exception;
 use App\Models\Equipe;
 use App\Services\EquipeService;
 use Illuminate\Http\Request;
+use function Laravel\Prompts\password;
 
 class EquipeController extends Controller
 {
@@ -12,8 +13,8 @@ class EquipeController extends Controller
     {
         try {
             $service = new EquipeService();
-            $equipe = $service->getListEquipe();
-            return view('listEquipe', compact('equipe'));
+            $equipes = $service->getListEquipe();
+            return view('listEquipe', compact('equipes'));
        } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
@@ -22,7 +23,7 @@ class EquipeController extends Controller
     public function addEquipe()
     {
         try {
-            $employe = new Equipe();
+            $equipe = new Equipe();
             return view('formEquipe', compact('equipe'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
@@ -32,18 +33,17 @@ class EquipeController extends Controller
     public function validEquipe(Request $request)
     {
         try {
-            $id = $request->get('numEqu');
+            $numEqu = $request->get('numEqu');
             if ($numEqu) {
                 $service = new EquipeService();
                 $equipe = $service->getEquipe($numEqu);
             } else {
                 $equipe = new Equipe();
             }
-            $equipe->numEqu = $request->input('numEqu');
-            $equipe->code = $request->input('code');
-            $equipe->libelle = request->input('libelle');
+            $equipe->code    = $request->input('code');
+            $equipe->libelle = $request->input('libelle');
             $equipe->secteur = $request->input('secteur');
-            
+
             $service = new EquipeService();
             $service->saveEquipe($equipe);
             return view('home');
@@ -51,12 +51,13 @@ class EquipeController extends Controller
             return view('error', compact('exception'));
         }
     }
-    
-    public function editEquipe($id)
+
+
+    public function editEquipe($numEqu)
     {
         try {
             $service = new EquipeService();
-            $equipe = $service->getEquipe($id);
+            $equipe = $service->getEquipe($numEqu);
             return view('formEquipe', compact('equipe'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));

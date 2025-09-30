@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EmployeController;
+use App\Http\Controllers\EquipeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {

@@ -61,6 +61,7 @@ class EmployeController extends Controller
             $employe->profil = $request->input('profil');
             $employe->interet = $request->input('interet');
             $employe->message = $request->input('msg');
+
             $service = new EmployeService();
             $service->saveEmploye($employe);
             return view('home');
@@ -79,8 +80,5 @@ class EmployeController extends Controller
             return view('error', compact('exception'));
         }
     }
-
-
-
 
 }
